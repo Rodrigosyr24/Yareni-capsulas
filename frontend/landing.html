@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cápsula - Guarda momentos para siempre</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="./static/css/style.css">
+    <script>
+        tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: 'var(--color-primary)' } } } }
+    </script>
+</head>
+<body class="transition-colors duration-500 font-body">
+
+    <nav class="flex justify-between items-center py-6 px-6 md:px-12 max-w-7xl mx-auto fade-in">
+        <div class="text-4xl font-bold handwritten title-glow text-primary font-hand">Cápsula 💝</div>
+        <div class="space-x-4 flex items-center">
+            <a href="login.html" class="nav-link">Iniciar Sesión</a>
+            <a href="login.html" onclick="localStorage.setItem('mode', 'register')" class="bg-gray-800 text-white dark:bg-white dark:text-gray-900 px-6 py-3 rounded-full text-base font-bold shadow-lg hover:scale-105 transition transform">Empezar Gratis</a>
+        </div>
+    </nav>
+
+    <header class="text-center py-20 px-4 fade-in" style="animation-delay: 0.2s;">
+        <div class="inline-block bg-white/50 dark:bg-white/10 backdrop-blur-md border border-white/20 px-6 py-2 rounded-full text-sm font-bold uppercase mb-8 text-primary animate-pulse">
+            ✨ Nueva forma de guardar recuerdos
+        </div>
+        
+        <h1 class="hero-title">
+            Envía mensajes al <br>
+            <span class="hero-highlight title-glow">Futuro</span>
+        </h1>
+        
+        <p class="text-body-lg mb-12">
+            Guarda fotos, cartas y videos hoy, y elige cuándo quieres que se abran. 
+            El regalo perfecto para tu pareja, tu familia o tu "yo" del mañana.
+        </p>
+        
+        <div class="flex flex-col sm:flex-row justify-center gap-6">
+            <a href="login.html" class="btn-primary">Crear mi Cápsula 🚀</a>
+            <a href="#how-it-works" class="bg-white/90 dark:bg-gray-800/90 text-gray-700 dark:text-gray-100 px-10 py-4 rounded-2xl font-bold text-xl shadow-md border border-gray-200 dark:border-gray-600 hover:bg-white transition">¿Cómo funciona?</a>
+        </div>
+    </header>
+
+    <section id="how-it-works" class="py-24 max-w-7xl mx-auto px-6">
+        <h2 class="text-center hero-title" style="font-size: 2.5rem;">Tu cofre del tesoro 💎</h2>
+        
+        <div class="grid md:grid-cols-3 gap-10 mt-12">
+            <div class="card hover:scale-105">
+                <div class="text-6xl mb-6">⏳</div>
+                <h3 class="card-title">Cierres de Tiempo</h3>
+                <p class="card-text">Sube una foto hoy y prográmala para que se desbloquee en 5 años.</p>
+            </div>
+            <div class="card hover:scale-105">
+                <div class="text-6xl mb-6">🔐</div>
+                <h3 class="card-title">Privacidad Total</h3>
+                <p class="card-text">Tus recuerdos están encriptados. Solo tú y tus invitados pueden verlos.</p>
+            </div>
+            <div class="card hover:scale-105">
+                <div class="text-6xl mb-6">👨‍👩‍👧</div>
+                <h3 class="card-title">Espacio Familiar</h3>
+                <p class="card-text">Invita a tu pareja o familia con un simple código.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 text-center">
+        <h2 class="hero-title" style="font-size: 2.5rem;">Planes simples</h2>
+        <div class="max-w-4xl mx-auto grid md:grid-cols-2 gap-10 mt-12">
+            <div class="card">
+                <h3 class="card-title opacity-80">Inicial</h3>
+                <p class="text-5xl font-extrabold my-6 text-gray-900 dark:text-white">Gratis</p>
+                <ul class="text-left space-y-4 mb-8 card-text">
+                    <li>✅ 45 Recuerdos Mensuales</li>
+                    <li>✅ 1 Cápsula Compartida</li>
+                    <li>✅ Bloqueo de Tiempo</li>
+                </ul>
+                <a href="login.html" class="block w-full bg-gray-100 dark:bg-gray-700 font-bold py-4 rounded-xl text-gray-800 dark:text-white hover:bg-gray-200 transition">Empezar</a>
+            </div>
+            <div class="card border-2 border-primary relative">
+                <div class="absolute top-0 right-0 bg-primary text-white text-xs font-bold px-3 py-1 rounded-bl-xl uppercase">Popular</div>
+                <h3 class="card-title text-primary">Pro</h3>
+                <p class="text-5xl font-extrabold my-6 text-gray-900 dark:text-white">$5</p>
+                <ul class="text-left space-y-4 mb-8 card-text">
+                    <li>✨ Recuerdos Ilimitados</li>
+                    <li>✨ Videos 4K</li>
+                    <li>✨ Soporte Prioritario</li>
+                </ul>
+                <button onclick="alert('¡Gracias! Pronto disponible.')" class="btn-primary w-full shadow-lg">Lista de Espera</button>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-12 text-center opacity-60 text-sm">
+        <p class="handwritten text-3xl text-primary mb-2">Hecho con ❤️ en Perú</p>
+        <p>© 2025 Cápsula Inc.</p>
+    </footer>
+
+    <script>
+        const savedTheme = localStorage.getItem('capsula_theme');
+        const savedDark = localStorage.getItem('capsula_dark') === 'true';
+        if (savedTheme) document.body.classList.add(`theme-${savedTheme}`);
+        if (savedDark) document.body.classList.add('dark');
+    </script>
+</body>
+</html>

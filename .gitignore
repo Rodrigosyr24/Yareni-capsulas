@@ -1,0 +1,16 @@
+# --- Ignorar Entorno Virtual (¡Muy importante!) ---
+venv/
+env/
+.venv/
+
+# --- Ignorar Secretos (¡SEGURIDAD!) ---
+.env
+.env.local
+
+# --- Ignorar Basura de Python ---
+__pycache__/
+*.pyc
+
+# --- Ignorar Basura del Sistema ---
+.DS_Store
+Thumbs.db

@@ -1,0 +1,226 @@
+/* =========================================
+   🎨 SISTEMA DE TEMAS (Variables)
+   ========================================= */
+:root {
+    --primary-h: 340;  
+    --primary-s: 100%; 
+    --primary-l: 75%;  
+    
+    --color-primary: hsl(var(--primary-h), var(--primary-s), var(--primary-l));
+    --color-bg: hsl(var(--primary-h), 100%, 98%);
+    
+    --font-hand: 'Dancing Script', cursive;
+    --font-body: 'Nunito', sans-serif;
+}
+
+/* Temas */
+body.theme-pink   { --primary-h: 340; --primary-s: 100%; --primary-l: 75%; }
+body.theme-blue   { --primary-h: 210; --primary-s: 100%; --primary-l: 70%; }
+body.theme-sunset { --primary-h: 25;  --primary-s: 100%; --primary-l: 65%; }
+body.theme-purple { --primary-h: 270; --primary-s: 90%;  --primary-l: 70%; }
+body.theme-mint   { --primary-h: 150; --primary-s: 80%;  --primary-l: 75%; }
+body.theme-gold   { --primary-h: 45;  --primary-s: 95%;  --primary-l: 60%; }
+body.theme-coral  { --primary-h: 5;   --primary-s: 90%;  --primary-l: 65%; }
+body.theme-teal   { --primary-h: 175; --primary-s: 85%;  --primary-l: 60%; }
+body.theme-indigo { --primary-h: 230; --primary-s: 85%;  --primary-l: 65%; }
+body.theme-berry  { --primary-h: 320; --primary-s: 80%;  --primary-l: 65%; }
+
+/* Clases de Utilidad de Color */
+.text-primary { color: hsl(var(--primary-h), 80%, 60%); }
+.bg-primary { background-color: var(--color-primary); }
+.border-primary { border-color: var(--color-primary); }
+.focus\:border-primary:focus { border-color: var(--color-primary); }
+.title-glow {
+    text-shadow: 2px 2px 0px rgba(255, 255, 255, 0.8), 
+                 0 0 20px hsla(var(--primary-h), 100%, 80%, 0.5);
+}
+
+/* =========================================
+   🏠 ESTILOS BASE
+   ========================================= */
+body {
+    font-family: var(--font-body);
+    background-color: var(--color-bg);
+    background-image: 
+        radial-gradient(circle at 10% 20%, hsla(var(--primary-h), 100%, 85%, 0.3) 0%, transparent 20%),
+        radial-gradient(circle at 90% 80%, hsla(var(--primary-h), 100%, 85%, 0.3) 0%, transparent 20%);
+    background-attachment: fixed;
+    color: #4a4a4a;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+.handwritten { font-family: var(--font-hand); }
+
+/* =========================================
+   ✍️ SISTEMA DE TIPOGRAFÍA (NUEVO)
+   Aquí controlamos los tamaños para que se lean bien
+   ========================================= */
+
+/* Título Gigante (Landing) */
+.hero-title {
+    font-size: 3rem;
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    color: #1f2937;
+}
+@media (min-width: 768px) { .hero-title { font-size: 5rem; } }
+
+/* Texto destacado (La palabra "Futuro") */
+.hero-highlight {
+    font-family: var(--font-hand);
+    font-size: 4rem;
+    color: var(--color-primary);
+}
+@media (min-width: 768px) { .hero-highlight { font-size: 7rem; } }
+
+/* Texto de cuerpo grande (Landing intro) */
+.text-body-lg {
+    font-size: 1.25rem; /* 20px - Grande y legible */
+    line-height: 1.6;
+    font-weight: 500;
+    opacity: 0.9;
+    max-width: 42rem;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Títulos de Tarjetas */
+.card-title {
+    font-size: 1.5rem; /* 24px */
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    color: #1f2937;
+}
+
+/* Texto dentro de Tarjetas (Soluciona el problema del blur) */
+.card-text {
+    font-size: 1.05rem; /* ~17px */
+    line-height: 1.5;
+    font-weight: 600; /* Un poco más grueso para leerse mejor */
+    opacity: 0.8;
+}
+
+/* Enlaces del Navegador */
+.nav-link {
+    font-size: 1.1rem;
+    font-weight: 700;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+    color: #4b5563;
+}
+.nav-link:hover { opacity: 1; color: var(--color-primary); }
+
+/* =========================================
+   🃏 TARJETAS
+   ========================================= */
+.card {
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid white;
+    border-radius: 1.5rem; 
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    padding: 2rem; /* Espaciado interno consistente */
+}
+
+.card:hover {
+    transform: translateY(-8px) rotate(0.5deg);
+    box-shadow: 0 15px 30px hsla(var(--primary-h), 80%, 70%, 0.2);
+    border-color: var(--color-primary);
+    z-index: 10;
+}
+
+.locked-card {
+    background: linear-gradient(135deg, #fdfbfb 0%, #f3f4f6 100%);
+    opacity: 0.9;
+    border-style: dashed;
+    border-color: #d1d5db;
+    cursor: default;
+}
+.locked-card:hover { transform: none; box-shadow: none; border-color: #d1d5db; }
+
+/* =========================================
+   🔘 BOTONES
+   ========================================= */
+.btn-primary {
+    background: linear-gradient(135deg, 
+        hsl(var(--primary-h), 90%, 75%) 0%, 
+        hsl(var(--primary-h), 80%, 65%) 100%);
+    background-size: 200% 200%;
+    animation: gradientShift 5s ease infinite;
+    border: none;
+    color: white;
+    font-weight: 800;
+    font-size: 1.1rem;
+    padding: 1rem 2rem;
+    border-radius: 1rem;
+    box-shadow: 0 10px 15px -3px hsla(var(--primary-h), 80%, 70%, 0.3);
+    transition: transform 0.2s;
+    display: inline-block;
+    text-align: center;
+}
+.btn-primary:active { transform: scale(0.95); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 20px 25px -5px hsla(var(--primary-h), 80%, 70%, 0.4); }
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* =========================================
+   ✨ EXTRAS
+   ========================================= */
+.fade-in { animation: fadeIn 1.2s ease-out forwards; opacity: 0; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+/* =========================================
+   👨‍👩‍👧 COMPONENTES DE APP (Index)
+   ========================================= */
+.capsule-label {
+    font-size: 0.9rem !important;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    opacity: 0.8;
+    margin-bottom: 0.25rem;
+    display: block;
+    text-transform: uppercase;
+}
+
+.capsule-code {
+    font-size: 1.4rem !important;
+    font-family: monospace;
+    font-weight: 900;
+    padding: 0.5rem 1.5rem;
+    letter-spacing: 0.1em;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.1); 
+}
+
+.member-circle {
+    width: 2.8rem;
+    height: 2.8rem;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border-width: 2px;
+}
+
+/* =========================================
+   🌙 MODO OSCURO
+   ========================================= */
+body.dark { --color-bg: hsl(var(--primary-h), 30%, 10%); color: #f3f4f6; }
+
+body.dark .card, body.dark .bg-white, body.dark .modal-content, body.dark #theme-menu {
+    background-color: #1f2937; border-color: #374151; color: #f3f4f6;
+}
+
+body.dark .hero-title, body.dark .card-title { color: #f3f4f6; }
+body.dark .nav-link { color: #e5e7eb; }
+body.dark .text-gray-600 { color: #d1d5db; }
+
+body.dark .input-field, body.dark .bg-gray-50 {
+    background-color: #111827; border-color: #374151; color: #fff;
+}
+
+body.dark .title-glow { text-shadow: 0 0 15px hsla(var(--primary-h), 100%, 70%, 0.4); }
