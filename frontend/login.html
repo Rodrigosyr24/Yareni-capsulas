@@ -99,10 +99,10 @@
                 let response;
                 if(isLoginMode) {
                     const formData = new URLSearchParams(); formData.append('username', email); formData.append('password', password);
-                    response = await fetch('http://127.0.0.1:8000/login', { method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:formData });
+                    response = await fetch(`${API_URL}/login`, { method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:formData });
                 } else {
                     if(!name) { errorMsg.textContent="Falta nombre"; errorMsg.classList.remove('hidden'); return; }
-                    response = await fetch('http://127.0.0.1:8000/register', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({name, email, password, invite_code: inviteCode}) });
+                    response = await fetch(`${API_URL}/register`, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({name, email, password, invite_code: inviteCode}) });
                 }
                 const data = await response.json();
                 if(response.ok) {
