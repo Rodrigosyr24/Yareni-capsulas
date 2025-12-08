@@ -1,7 +1,7 @@
 // ==========================================
 // 🚀 CONFIGURACIÓN GLOBAL
 // ==========================================
-const API_URL = 'http://127.0.0.1:8000'; // Tu servidor Python
+const API_URL = 'https://capsula-backend.onrender.com'; // Tu servidor Python
 
 // 1. VERIFICACIÓN DE SEGURIDAD (Permiso para entrar)
 // Si no hay token, lo mandamos directo al login
