@@ -50,6 +50,7 @@
     </div>
 
     <script>
+        const API_URL = 'https://yareni-capsulas.onrender.com';
         const savedTheme = localStorage.getItem('capsula_theme');
         const savedDark = localStorage.getItem('capsula_dark') === 'true';
         if (savedTheme) document.body.classList.add(`theme-${savedTheme}`);
