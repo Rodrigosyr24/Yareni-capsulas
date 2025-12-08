@@ -3,159 +3,106 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Para Ti 💖</title>
-    
+    <title>Cápsula - Guarda momentos para siempre</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-    
     <script src="https://cdn.tailwindcss.com"></script>
-    
     <link rel="stylesheet" href="./static/css/style.css">
-    
     <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: { primary: 'var(--color-primary)' },
-                    fontFamily: {
-                        'hand': ['Dancing Script', 'cursive'],
-                        'body': ['Nunito', 'sans-serif']
-                    }
-                }
-            }
-        }
+        tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: 'var(--color-primary)' } } } }
     </script>
 </head>
-<body class="pb-20 transition-colors duration-500 font-body">
+<body class="transition-colors duration-500 font-body">
 
-    <script>
-        const token = localStorage.getItem('capsula_token');
-        if (!token) window.location.href = 'login.html';
-    </script>
-
-    <div class="fixed top-4 right-4 z-50 flex gap-2">
-        <button id="logout-btn" class="bg-red-500 text-white p-3 rounded-full shadow-md text-xl hover:scale-110 transition border border-red-400" title="Cerrar Sesión">🏃‍♂️</button>
-        <button id="dark-mode-btn" class="bg-white dark:bg-gray-800 text-gray-800 dark:text-white p-3 rounded-full shadow-md text-xl hover:scale-110 transition border border-gray-100 dark:border-gray-700" title="Modo Oscuro">🌙</button>
-        
-        <div class="relative">
-            <button id="theme-btn" class="bg-white dark:bg-gray-800 text-gray-800 dark:text-white p-3 rounded-full shadow-md text-xl hover:scale-110 transition border border-gray-100 dark:border-gray-700" title="Cambiar Tema">🎨</button>
-            <div id="theme-menu" class="hidden absolute right-0 mt-2 bg-white/95 dark:bg-gray-800/95 backdrop-blur-md rounded-2xl shadow-xl p-4 w-64 border border-gray-100 dark:border-gray-700 z-50">
-                <p class="text-xs font-bold text-gray-400 uppercase mb-3 text-center tracking-wider">Elige tu vibra</p>
-                <div class="grid grid-cols-5 gap-3">
-                    <button onclick="changeTheme('pink')" class="w-8 h-8 rounded-full bg-pink-300 ring-2 hover:scale-110 transition shadow-sm"></button>
-                    <button onclick="changeTheme('blue')" class="w-8 h-8 rounded-full bg-blue-300 ring-2 hover:scale-110 transition shadow-sm"></button>
-                    <button onclick="changeTheme('sunset')" class="w-8 h-8 rounded-full bg-orange-300 ring-2 hover:scale-110 transition shadow-sm"></button>
-                    <button onclick="changeTheme('purple')" class="w-8 h-8 rounded-full bg-purple-300 ring-2 hover:scale-110 transition shadow-sm"></button>
-                    <button onclick="changeTheme('mint')" class="w-8 h-8 rounded-full bg-emerald-300 ring-2 hover:scale-110 transition shadow-sm"></button>
-                    <button onclick="changeTheme('gold')" class="w-8 h-8 rounded-full bg-yellow-300 ring-2 hover:scale-110 transition shadow-sm"></button>
-                    <button onclick="changeTheme('coral')" class="w-8 h-8 rounded-full bg-red-400 ring-2 hover:scale-110 transition shadow-sm"></button>
-                    <button onclick="changeTheme('teal')" class="w-8 h-8 rounded-full bg-teal-400 ring-2 hover:scale-110 transition shadow-sm"></button>
-                    <button onclick="changeTheme('indigo')" class="w-8 h-8 rounded-full bg-indigo-400 ring-2 hover:scale-110 transition shadow-sm"></button>
-                    <button onclick="changeTheme('berry')" class="w-8 h-8 rounded-full bg-fuchsia-400 ring-2 hover:scale-110 transition shadow-sm"></button>
-                </div>
-            </div>
+    <nav class="flex justify-between items-center py-6 px-6 md:px-12 max-w-7xl mx-auto fade-in">
+        <div class="text-4xl font-bold handwritten title-glow text-primary font-hand">Cápsula 💝</div>
+        <div class="space-x-4 flex items-center">
+            <a href="login.html" class="nav-link">Iniciar Sesión</a>
+            <a href="login.html" onclick="localStorage.setItem('mode', 'register')" class="bg-gray-800 text-white dark:bg-white dark:text-gray-900 px-6 py-3 rounded-full text-base font-bold shadow-lg hover:scale-105 transition transform">Empezar Gratis</a>
         </div>
-    </div>
+    </nav>
 
-    <header class="text-center pt-12 pb-8 px-4 fade-in relative">
-        <h1 class="text-5xl md:text-6xl text-primary mb-3 drop-shadow-sm handwritten title-glow font-hand">Nuestro Espacio Seguro</h1>
-        <p class="text-gray-500 dark:text-gray-400 font-medium text-lg">Respira. Todo va a estar bien. 🌿</p>
-        <div id="connection-status" class="mt-4 text-xs font-mono text-gray-300">Conectando...</div>
+    <header class="text-center py-20 px-4 fade-in" style="animation-delay: 0.2s;">
+        <div class="inline-block bg-white/50 dark:bg-white/10 backdrop-blur-md border border-white/20 px-6 py-2 rounded-full text-sm font-bold uppercase mb-8 text-primary animate-pulse">
+            ✨ Nueva forma de guardar recuerdos
+        </div>
+        
+        <h1 class="hero-title">
+            Envía mensajes al <br>
+            <span class="hero-highlight title-glow">Futuro</span>
+        </h1>
+        
+        <p class="text-body-lg mb-12">
+            Guarda fotos, cartas y videos hoy, y elige cuándo quieres que se abran. 
+            El regalo perfecto para tu pareja, tu familia o tu "yo" del mañana.
+        </p>
+        
+        <div class="flex flex-col sm:flex-row justify-center gap-6">
+            <a href="login.html" class="btn-primary">Crear mi Cápsula 🚀</a>
+            <a href="#how-it-works" class="bg-white/90 dark:bg-gray-800/90 text-gray-700 dark:text-gray-100 px-10 py-4 rounded-2xl font-bold text-xl shadow-md border border-gray-200 dark:border-gray-600 hover:bg-white transition">¿Cómo funciona?</a>
+        </div>
     </header>
 
-    <div class="max-w-xl mx-auto px-6 mb-8 fade-in" style="animation-delay: 0.1s;">
-        <div class="bg-white/80 dark:bg-gray-800/90 backdrop-blur-md rounded-2xl p-5 shadow-md border border-gray-100 dark:border-gray-700 flex items-center justify-between transition-colors duration-500">
-            
-            <div>
-                <p class="capsule-label text-gray-500 dark:text-gray-400">MIEMBROS</p>
-                <div id="family-list" class="flex -space-x-3 overflow-hidden pl-1">
-                    <div class="animate-pulse member-circle bg-gray-200 dark:bg-gray-600 rounded-full flex items-center justify-center"></div>
-                </div>
-            </div>
-
-            <div class="text-right">
-                <p class="capsule-label text-gray-500 dark:text-gray-400">TU CÓDIGO</p>
-                <button id="invite-code-display" class="capsule-code text-primary bg-primary/10 rounded-xl border border-primary/20 hover:bg-primary/20 transition transform hover:scale-105 cursor-copy shadow-sm" title="Clic para copiar">
-                    ----
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <main class="max-w-5xl mx-auto px-4 sm:px-6">
-        <div id="memories-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <div class="col-span-full text-center py-20 animate-pulse">
-                <div class="text-5xl mb-4">✨</div>
-                <p class="text-gray-400 text-xl font-light">Cargando recuerdos...</p>
-            </div>
-        </div>
-    </main>
-
-    <button id="fab-add" class="btn-primary fixed bottom-8 right-8 w-16 h-16 rounded-full shadow-2xl flex items-center justify-center text-white text-4xl z-40 focus:outline-none transition transform hover:scale-110 active:scale-95">+</button>
-
-    <div id="modal-container" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
-        <div class="absolute inset-0 bg-black/40 backdrop-blur-sm transition-opacity" id="modal-overlay"></div>
+    <section id="how-it-works" class="py-24 max-w-7xl mx-auto px-6">
+        <h2 class="text-center hero-title" style="font-size: 2.5rem;">Tu cofre del tesoro 💎</h2>
         
-        <div class="bg-white dark:bg-gray-800 w-full max-w-lg rounded-3xl p-8 shadow-2xl transform scale-100 transition-all relative z-10 max-h-[90vh] overflow-y-auto modal-content border border-gray-100 dark:border-gray-700">
-            <button id="close-modal" class="absolute top-5 right-5 text-gray-300 hover:text-gray-500 text-2xl transition">&times;</button>
-            <h3 class="text-3xl font-bold text-gray-700 dark:text-gray-200 handwritten font-hand mb-6 text-center modal-title">Guardar un Momento</h3>
-            
-            <form id="memory-form" class="space-y-5">
-                <div>
-                    <label class="block text-xs font-bold text-gray-400 uppercase tracking-wide mb-1 ml-1">Título</label>
-                    <input type="text" id="inp-title" required placeholder="Ej: Foto de nosotros..." class="w-full bg-gray-50 dark:bg-gray-900 border-b-2 border-gray-200 dark:border-gray-700 p-3 rounded-t-lg focus:outline-none focus:border-primary transition text-gray-700 dark:text-white font-bold text-lg">
-                </div>
-
-                <div class="grid grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-xs font-bold text-gray-400 uppercase tracking-wide mb-1 ml-1">Tipo</label>
-                        <select id="inp-type" class="w-full bg-gray-50 dark:bg-gray-900 rounded-xl p-3 text-sm text-gray-600 dark:text-gray-300 focus:outline-none focus:ring-2 focus:ring-primary/20 cursor-pointer border border-transparent dark:border-gray-700">
-                            <option value="carta">💌 Carta</option>
-                            <option value="foto">📸 Foto</option>
-                            <option value="video">🎥 Video</option>
-                            <option value="audio">🎵 Audio</option>
-                            <option value="archivo">📂 Archivo/PDF</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-primary uppercase tracking-wide mb-1 ml-1">¿Cuándo se abre?</label>
-                        <input type="datetime-local" id="inp-date" class="w-full bg-gray-50 dark:bg-gray-900 rounded-xl p-3 text-sm text-gray-600 dark:text-gray-300 font-bold focus:outline-none focus:ring-2 focus:ring-primary/20 border border-transparent dark:border-gray-700">
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold text-gray-400 uppercase tracking-wide mb-1 ml-1">Mensaje</label>
-                    <textarea id="inp-content" rows="3" placeholder="Escribe aquí..." class="w-full bg-gray-50 dark:bg-gray-900 rounded-xl p-4 focus:outline-none focus:ring-2 focus:ring-primary/20 transition resize-none text-sm leading-relaxed border border-transparent dark:border-gray-700 text-gray-700 dark:text-white"></textarea>
-                </div>
-                
-                <div class="relative group">
-                    <label class="block text-xs font-bold text-gray-400 uppercase tracking-wide mb-2 ml-1">Adjuntar Recuerdo</label>
-                    <div class="flex items-center justify-center w-full">
-                        <label for="inp-file" class="input-file-area flex flex-col items-center justify-center w-full h-36 border-2 border-gray-300 dark:border-gray-600 border-dashed rounded-2xl cursor-pointer bg-gray-50 dark:bg-gray-900 hover:bg-gray-100 dark:hover:bg-gray-800 transition-all duration-300 group-hover:shadow-sm">
-                            <div class="flex flex-col items-center justify-center pt-5 pb-6 text-center">
-                                <svg class="w-10 h-10 mb-3 text-gray-400 group-hover:text-primary transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
-                                </svg>
-                                <p class="mb-1 text-sm text-gray-500 font-medium group-hover:text-gray-400 transition-colors">
-                                    <span class="font-bold text-primary">Haz clic para subir</span> o arrastra aquí
-                                </p>
-                                <p id="file-label-text" class="text-xs text-gray-400">Soporta: JPG, PNG, MP4, MP3, PDF</p>
-                            </div>
-                            <input id="inp-file" type="file" class="hidden" />
-                        </label>
-                    </div>
-                </div>
-
-                <button type="submit" class="w-full btn-primary text-white font-bold py-4 rounded-2xl shadow-lg mt-2 transform active:scale-95 transition hover:shadow-xl text-lg relative overflow-hidden">
-                    <span id="btn-text">Guardar en la Cápsula 💝</span>
-                    <div id="upload-progress" class="absolute bottom-0 left-0 h-1 bg-white/50 w-0 transition-all duration-300"></div>
-                </button>
-            </form>
+        <div class="grid md:grid-cols-3 gap-10 mt-12">
+            <div class="card hover:scale-105">
+                <div class="text-6xl mb-6">⏳</div>
+                <h3 class="card-title">Cierres de Tiempo</h3>
+                <p class="card-text">Sube una foto hoy y prográmala para que se desbloquee en 5 años.</p>
+            </div>
+            <div class="card hover:scale-105">
+                <div class="text-6xl mb-6">🔐</div>
+                <h3 class="card-title">Privacidad Total</h3>
+                <p class="card-text">Tus recuerdos están encriptados. Solo tú y tus invitados pueden verlos.</p>
+            </div>
+            <div class="card hover:scale-105">
+                <div class="text-6xl mb-6">👨‍👩‍👧</div>
+                <h3 class="card-title">Espacio Familiar</h3>
+                <p class="card-text">Invita a tu pareja o familia con un simple código.</p>
+            </div>
         </div>
-    </div>
+    </section>
 
-    <script type="module" src="./static/js/main.js?v=6"></script>
+    <section class="py-24 px-6 text-center">
+        <h2 class="hero-title" style="font-size: 2.5rem;">Planes simples</h2>
+        <div class="max-w-4xl mx-auto grid md:grid-cols-2 gap-10 mt-12">
+            <div class="card">
+                <h3 class="card-title opacity-80">Inicial</h3>
+                <p class="text-5xl font-extrabold my-6 text-gray-900 dark:text-white">Gratis</p>
+                <ul class="text-left space-y-4 mb-8 card-text">
+                    <li>✅ 45 Recuerdos Mensuales</li>
+                    <li>✅ 1 Cápsula Compartida</li>
+                    <li>✅ Bloqueo de Tiempo</li>
+                </ul>
+                <a href="login.html" class="block w-full bg-gray-100 dark:bg-gray-700 font-bold py-4 rounded-xl text-gray-800 dark:text-white hover:bg-gray-200 transition">Empezar</a>
+            </div>
+            <div class="card border-2 border-primary relative">
+                <div class="absolute top-0 right-0 bg-primary text-white text-xs font-bold px-3 py-1 rounded-bl-xl uppercase">Popular</div>
+                <h3 class="card-title text-primary">Pro</h3>
+                <p class="text-5xl font-extrabold my-6 text-gray-900 dark:text-white">$5</p>
+                <ul class="text-left space-y-4 mb-8 card-text">
+                    <li>✨ Recuerdos Ilimitados</li>
+                    <li>✨ Videos 4K</li>
+                    <li>✨ Soporte Prioritario</li>
+                </ul>
+                <button onclick="alert('¡Gracias! Pronto disponible.')" class="btn-primary w-full shadow-lg">Lista de Espera</button>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-12 text-center opacity-60 text-sm">
+        <p class="handwritten text-3xl text-primary mb-2">Hecho con ❤️ en Perú</p>
+        <p>© 2025 Cápsula Inc.</p>
+    </footer>
+
+    <script>
+        const savedTheme = localStorage.getItem('capsula_theme');
+        const savedDark = localStorage.getItem('capsula_dark') === 'true';
+        if (savedTheme) document.body.classList.add(`theme-${savedTheme}`);
+        if (savedDark) document.body.classList.add('dark');
+    </script>
 </body>
 </html>

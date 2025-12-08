@@ -106,7 +106,7 @@
                 }
                 const data = await response.json();
                 if(response.ok) {
-                    if(isLoginMode) { localStorage.setItem('capsula_token', data.access_token); window.location.href='index.html'; }
+                    if(isLoginMode) { localStorage.setItem('capsula_token', data.access_token); window.location.href='app.html'; }
                     else { alert('Creado. Inicia sesión.'); switchMode('login'); }
                 } else {
                     errorMsg.textContent = data.detail || "Error"; errorMsg.classList.remove('hidden');
