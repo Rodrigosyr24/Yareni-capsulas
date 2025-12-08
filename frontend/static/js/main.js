@@ -147,7 +147,7 @@ async function loadMemories() {
 }
 
 // ==========================================
-// 🎨 RENDERIZADO (Adaptado a TUS variables)
+// 🎨 RENDERIZADO (MEJORADO PARA LINKS 🔗)
 // ==========================================
 function renderMemories(memories) {
     const grid = document.getElementById('memories-grid');
@@ -158,7 +158,8 @@ function renderMemories(memories) {
         return;
     }
 
-    const icons = { 'carta': '💌', 'foto': '📸', 'video': '🎥', 'audio': '🎵', 'archivo': '📂', 'canción': '🎧' };
+    // Agregamos 'enlace' a la lista de iconos
+    const icons = { 'carta': '💌', 'foto': '📸', 'video': '🎥', 'audio': '🎵', 'archivo': '📂', 'canción': '🎧', 'enlace': '🔗' };
 
     memories.forEach((mem, index) => {
         // TU LÓGICA DE CANDADO: Si no hay URL, está bloqueado.
@@ -177,7 +178,7 @@ function renderMemories(memories) {
         const eyeColorClass = hasBeenSeen ? 'text-green-400 bg-white/10' : 'text-white hover:bg-white/20';
         const eyeButtonHTML = (!isLocked)
             ? `<button id="eye-${mem.id}" class="action-btn ${eyeColorClass}" onclick="toggleSeen('${mem.id}', event)" title="Marcar como visto">
-                    👁️
+                   👁️
                </button>`
             : '';
 
@@ -200,9 +201,26 @@ function renderMemories(memories) {
             </div>
         ` : '';
 
-        // --- 4. PREVIEW (Usando TUS variables: file_url, file_type) ---
+        // --- 4. PREVIEW (LÓGICA MEJORADA PARA LINKS) ---
         let previewHTML = '';
-        if (mem.file_url && !isLocked) {
+
+        // CASO ESPECIAL: ES UN LINK (Enlace)
+        if (mem.type === 'enlace') {
+            // Detectamos si es Spotify para ponerlo bonito
+            const isSpotify = mem.file_url && mem.file_url.includes('spotify');
+            const linkIcon = isSpotify ? '🎧' : '🔗';
+            const linkColor = isSpotify ? 'bg-green-100 text-green-600 dark:bg-green-900/30 dark:text-green-400' : 'bg-blue-50 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400';
+            const linkText = isSpotify ? 'Spotify' : 'Abrir Link';
+            
+            previewHTML = `
+                <div class="h-48 w-full ${linkColor} rounded-xl mb-4 flex flex-col items-center justify-center shadow-inner cursor-pointer hover:opacity-80 transition border border-white/20" onclick="window.open('${mem.file_url}', '_blank')">
+                    <span class="text-5xl mb-2 drop-shadow-sm">${linkIcon}</span>
+                    <span class="text-xs font-bold uppercase tracking-widest opacity-80">${linkText}</span>
+                </div>
+            `;
+        } 
+        // CASO NORMAL: ES ARCHIVO (Foto/Video)
+        else if (mem.file_url && !isLocked) {
              if (mem.file_type === 'foto') {
                  previewHTML = `<div class="h-48 w-full bg-gray-100 rounded-xl mb-4 overflow-hidden bg-cover bg-center shadow-inner cursor-pointer" style="background-image: url('${mem.file_url}');"></div>`;
              } else if (mem.file_type === 'video') {
@@ -211,7 +229,7 @@ function renderMemories(memories) {
                  previewHTML = `<div class="h-48 w-full bg-blue-50 rounded-xl mb-4 flex items-center justify-center shadow-inner border border-blue-100"><span class="text-4xl">📎</span></div>`;
              }
         } else {
-             // Carta o default
+             // Carta o default (o bloqueado)
              previewHTML = `<div class="h-48 w-full bg-gradient-to-br from-gray-100 to-gray-200 dark:from-gray-700 dark:to-gray-600 rounded-xl mb-4 flex items-center justify-center text-6xl shadow-inner">${icon}</div>`;
         }
 
@@ -239,13 +257,13 @@ function renderMemories(memories) {
     });
 }
 
-// Función simple para abrir (Compatible con tu lógica de window.open)
+// Función para abrir (Soporta Links)
 window.openMemory = function(id, url, type, isLocked) {
     if(isLocked) {
         alert("🔒 ¡Aún no es tiempo de abrir este recuerdo!");
         return;
     }
-    // Si tiene URL, la abrimos en pestaña nueva (como tenías antes)
+    // Si es tipo enlace o tiene URL, abrir en pestaña nueva
     if(url) window.open(url, '_blank');
 };
 
@@ -283,7 +301,8 @@ async function handleSave(e) {
 
         let serverFilename = null;
 
-        if (file) {
+        // CASO 1: SUBIR ARCHIVO (Si existe y NO es enlace)
+        if (file && type !== 'enlace') {
             btnText.innerText = 'Enviando a la nube segura...';
             const formData = new FormData();
             formData.append('file', file);
@@ -298,9 +317,12 @@ async function handleSave(e) {
             const uploadData = await uploadRes.json();
             serverFilename = uploadData.filename;
             if(progressBar) progressBar.style.width = '70%';
-        } else if (linkVal) {
-             // Si no hay archivo pero hay link, usamos el link como "archivo"
-            serverFilename = linkVal;
+        } 
+        // CASO 2: ES LINK (Usamos el link como filename)
+        else if (type === 'enlace') {
+             // Si el usuario eligió enlace, usamos el valor del input link
+             // O si está vacío, usamos el contenido (fallback)
+             serverFilename = linkVal || content;
         }
 
         btnText.innerText = 'Guardando historia...';
