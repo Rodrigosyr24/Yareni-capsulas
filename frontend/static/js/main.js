@@ -158,7 +158,7 @@ function renderMemories(memories) {
         return;
     }
 
-    const icons = { 'carta': '💌', 'foto': '📸', 'video': '🎥', 'audio': '🎵', 'archivo': '📂' };
+    const icons = { 'carta': '💌', 'foto': '📸', 'video': '🎥', 'audio': '🎵', 'archivo': '📂', 'canción': '🎧' };
 
     memories.forEach((mem, index) => {
         // TU LÓGICA DE CANDADO: Si no hay URL, está bloqueado.
@@ -177,7 +177,7 @@ function renderMemories(memories) {
         const eyeColorClass = hasBeenSeen ? 'text-green-400 bg-white/10' : 'text-white hover:bg-white/20';
         const eyeButtonHTML = (!isLocked)
             ? `<button id="eye-${mem.id}" class="action-btn ${eyeColorClass}" onclick="toggleSeen('${mem.id}', event)" title="Marcar como visto">
-                 👁️
+                    👁️
                </button>`
             : '';
 
