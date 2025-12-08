@@ -396,3 +396,130 @@ function loadSavedPreferences() {
         if(btn) btn.innerText = '☀️'; 
     } 
 }
+
+// ---------------------------------------------------------
+// LÓGICA DE "VISTO" (Usando LocalStorage)
+// ---------------------------------------------------------
+function isMemorySeen(id) {
+    const seenList = JSON.parse(localStorage.getItem('capsula_seen_ids') || '[]');
+    return seenList.includes(id);
+}
+
+function markAsSeen(id, event) {
+    // Evita que se abra la carta al hacer click en el ojo
+    if(event) event.stopPropagation();
+
+    const seenList = JSON.parse(localStorage.getItem('capsula_seen_ids') || '[]');
+    if (!seenList.includes(id)) {
+        seenList.push(id);
+        localStorage.setItem('capsula_seen_ids', JSON.stringify(seenList));
+        
+        // Efecto visual inmediato
+        const badge = document.getElementById(`badge-${id}`);
+        const eyeBtn = document.getElementById(`eye-${id}`);
+        
+        if(badge) badge.style.display = 'none'; // Ocultar etiqueta NUEVO
+        if(eyeBtn) eyeBtn.style.display = 'none'; // Ocultar ojo (ya lo vio)
+        
+        // Opcional: Sonido de confirmación o vibración
+        if(navigator.vibrate) navigator.vibrate(50);
+    }
+}
+
+// ---------------------------------------------------------
+// RENDERIZADO DE MEMORIAS (Actualizado)
+// ---------------------------------------------------------
+function renderMemories(memories) {
+    const grid = document.getElementById('memories-grid');
+    grid.innerHTML = '';
+
+    if (memories.length === 0) {
+        grid.innerHTML = `
+            <div class="col-span-full text-center py-20 animate-pulse">
+                <div class="text-6xl mb-4">📭</div>
+                <p class="text-gray-400 text-xl font-light">Aún no hay recuerdos aquí.</p>
+                <p class="text-primary mt-4 font-bold cursor-pointer" onclick="document.getElementById('fab-add').click()">¡Crea el primero!</p>
+            </div>
+        `;
+        return;
+    }
+
+    memories.forEach((mem, index) => {
+        const isLocked = new Date(mem.unlock_date) > new Date();
+        const hasBeenSeen = isMemorySeen(mem.id);
+        const icon = getIcon(mem.type);
+
+        // 1. ETIQUETA NUEVO (Solo si no está bloqueada y no ha sido vista)
+        // (Si está bloqueada, técnicamente es "nueva" pero no se puede ver aún, así que mejor no mostrar 'Nuevo' hasta que se desbloquee)
+        const badgeHTML = (!isLocked && !hasBeenSeen) 
+            ? `<div id="badge-${mem.id}" class="badge-new">¡NUEVO!</div>` 
+            : '';
+
+        // 2. BOTONES DE ACCIÓN (Ojo y Basura)
+        // El ojo solo aparece si NO se ha visto. La basura siempre aparece.
+        const eyeButtonHTML = (!isLocked && !hasBeenSeen)
+            ? `<button id="eye-${mem.id}" class="action-btn btn-see" onclick="markAsSeen('${mem.id}', event)" title="Marcar como visto">
+                 👁️
+               </button>`
+            : '';
+
+        const actionButtonsHTML = `
+            <div class="absolute top-3 right-3 flex gap-2 z-30">
+                ${eyeButtonHTML}
+                <button class="action-btn btn-delete" onclick="deleteMemory('${mem.id}', event)" title="Borrar recuerdo">
+                    🗑️
+                </button>
+            </div>
+        `;
+
+        // 3. OVERLAY DE CANDADO
+        const lockOverlay = isLocked ? `
+            <div class="absolute inset-0 bg-gray-900/80 backdrop-blur-sm flex flex-col items-center justify-center text-white rounded-[1.5rem] z-20 transition-opacity hover:bg-gray-900/90 border-2 border-dashed border-gray-600">
+                <div class="text-5xl mb-3 animate-bounce">🔒</div>
+                <p class="font-bold text-xs uppercase tracking-widest opacity-80">Se abre el:</p>
+                <p class="font-hand text-2xl text-pink-300">${formatDate(mem.unlock_date)}</p>
+            </div>
+        ` : '';
+
+        // 4. PREVIEW (Imagen o Ícono)
+        let previewHTML = `<div class="h-56 bg-gradient-to-br from-gray-100 to-gray-200 dark:from-gray-700 dark:to-gray-600 rounded-2xl flex items-center justify-center text-6xl shadow-inner">${icon}</div>`;
+        
+        if (mem.file_url && (mem.type === 'foto' || mem.type === 'video')) {
+            const playIcon = mem.type === 'video' ? '<div class="absolute inset-0 flex items-center justify-center z-10"><div class="bg-white/20 backdrop-blur-md rounded-full p-3 border border-white/50"><svg class="w-8 h-8 text-white fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>' : '';
+            const imageUrl = mem.thumbnail_url || mem.file_url;
+            previewHTML = `
+                <div class="h-56 relative rounded-2xl overflow-hidden group-hover:shadow-md transition-all">
+                     <div class="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition-colors z-0"></div>
+                     <img src="${imageUrl}" loading="lazy" alt="${mem.title}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                     ${playIcon}
+                </div>`;
+        }
+
+        // 5. ARMADO DE LA TARJETA
+        const html = `
+            <div class="card relative group cursor-pointer hover:-translate-y-2 transition-transform duration-300 fade-in select-none" style="animation-delay: ${index * 0.1}s" onclick="openMemory('${mem.id}', ${isLocked})">
+                ${badgeHTML}
+                ${lockOverlay}
+                ${actionButtonsHTML}
+                
+                <div class="p-2 pb-0 relative">
+                    <div class="absolute top-4 left-4 bg-white/90 dark:bg-gray-800/90 backdrop-blur-md rounded-xl p-2 shadow-sm z-10 text-xl border border-white/50">
+                        ${icon}
+                    </div>
+                    ${previewHTML}
+                </div>
+                
+                <div class="p-5">
+                    <h3 class="font-bold text-xl mb-1 text-gray-800 dark:text-white line-clamp-1 title-glow">${mem.title}</h3>
+                    <div class="flex justify-between items-center text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider mt-2">
+                        <span class="bg-gray-100 dark:bg-gray-700 px-2 py-1 rounded-md">${formatDate(mem.unlock_date)}</span>
+                        <span class="opacity-70 capitalize flex items-center gap-1">
+                            ${mem.type}
+                        </span>
+                    </div>
+                </div>
+            </div>
+        `;
+        grid.innerHTML += html;
+    });
+}

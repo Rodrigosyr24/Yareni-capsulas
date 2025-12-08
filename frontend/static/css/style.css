@@ -224,3 +224,69 @@ body.dark .input-field, body.dark .bg-gray-50 {
 }
 
 body.dark .title-glow { text-shadow: 0 0 15px hsla(var(--primary-h), 100%, 70%, 0.4); }
+
+/* =========================================
+   👀 SISTEMA DE "VISTO" Y ETIQUETAS
+   ========================================= */
+
+/* Etiqueta ¡NUEVO! flotante */
+.badge-new {
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    background: linear-gradient(135deg, #ff7eb3 0%, #ff758c 100%);
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 0.3rem 0.8rem;
+    border-radius: 99px;
+    box-shadow: 0 4px 6px rgba(255, 118, 136, 0.4);
+    z-index: 30;
+    transform: rotate(-10deg);
+    border: 2px solid white; /* Borde blanco para resaltar */
+    animation: bounce 2s infinite;
+}
+
+body.dark .badge-new {
+    border-color: #1f2937; /* Borde oscuro en modo dark */
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0) rotate(-10deg); }
+    50% { transform: translateY(-3px) rotate(-10deg); }
+}
+
+/* Botones de Acción (Ojo y Basura) */
+.action-btn {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(4px);
+    color: white; /* Siempre blanco porque el fondo suele ser oscuro o imagen */
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid rgba(255,255,255,0.3);
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.action-btn:hover {
+    background: rgba(255, 255, 255, 0.4);
+    transform: scale(1.15);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* Botón de borrar rojo al hacer hover */
+.btn-delete:hover {
+    background: rgba(239, 68, 68, 0.8);
+    border-color: rgba(239, 68, 68, 0.5);
+}
+
+/* Botón de ver verde/azul al hacer hover */
+.btn-see:hover {
+    background: rgba(59, 130, 246, 0.8);
+    border-color: rgba(59, 130, 246, 0.5);
+}
