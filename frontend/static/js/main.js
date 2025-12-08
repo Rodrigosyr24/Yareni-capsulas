@@ -49,27 +49,31 @@ function isMemorySeen(id) {
     return seenList.includes(id);
 }
 
-// Función Global para el Ojo
+// Función Global para el Ojo (CORREGIDA)
 window.toggleSeen = function(id, event) {
     if(event) event.stopPropagation();
 
+    // 1. Obtener elementos visuales
+    const eyeBtn = document.getElementById(`eye-${id}`);
+    const badge = document.getElementById(`badge-${id}`);
+
+    // 2. FORZAR CAMBIO VISUAL INMEDIATO (Sin preguntar)
+    // Esto asegura que se ponga verde sí o sí al dar click
+    if(eyeBtn) {
+        // Quitamos las clases originales (blanco)
+        eyeBtn.classList.remove('text-white', 'hover:bg-white/20'); 
+        // Agregamos las clases de "Visto" (verde)
+        eyeBtn.classList.add('text-green-400', 'bg-white/20');
+    }
+
+    if(badge) badge.style.display = 'none'; // Ocultar etiqueta NUEVO
+
+    // 3. Lógica de guardado (LocalStorage)
     const seenList = JSON.parse(localStorage.getItem('capsula_seen_ids') || '[]');
     
-    // Si NO estaba visto, lo marcamos
     if (!seenList.includes(id)) {
         seenList.push(id);
         localStorage.setItem('capsula_seen_ids', JSON.stringify(seenList));
-
-        // Actualización visual inmediata
-        const badge = document.getElementById(`badge-${id}`);
-        if(badge) badge.style.display = 'none'; // Adiós etiqueta "NUEVO"
-
-        const eyeBtn = document.getElementById(`eye-${id}`);
-        if(eyeBtn) {
-            // Cambiar estilo a "Verde/Leído"
-            eyeBtn.classList.remove('text-white', 'hover:bg-white/40');
-            eyeBtn.classList.add('text-green-400', 'bg-white/20');
-        }
         if(navigator.vibrate) navigator.vibrate(50);
     }
 };
