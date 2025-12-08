@@ -11,6 +11,9 @@ from fastapi.middleware.cors import CORSMiddleware # <--- AGREGA ESTE IMPORT
 from typing import List
 from datetime import datetime
 from fastapi_mail import FastMail, MessageSchema, ConnectionConfig, MessageType
+import smtplib
+from email.mime.text import MIMEText
+from email.mime.multipart import MIMEMultipart
 
 from database import engine, SessionLocal
 import models, schemas, storage # Importamos storage para subir archivos
@@ -26,6 +29,54 @@ ACCESS_TOKEN_EXPIRE_MINUTES = 30
 models.Base.metadata.create_all(bind=engine)
 
 app = FastAPI()
+
+# Función para enviar correo de notificación
+def send_notification_email(to_email: str, author_name: str, memory_title: str):
+    try:
+        # Credenciales desde variables de entorno
+        smtp_user = os.getenv("MAIL_USERNAME")
+        smtp_pass = os.getenv("MAIL_PASSWORD")
+        smtp_server = os.getenv("MAIL_SERVER", "smtp.gmail.com")
+        smtp_port = int(os.getenv("MAIL_PORT", 587))
+
+        if not smtp_user or not smtp_pass:
+            print("⚠️ No hay credenciales de correo configuradas.")
+            return
+
+        # Configurar mensaje
+        msg = MIMEMultipart()
+        msg['From'] = f"Cápsula del Tiempo <{smtp_user}>"
+        msg['To'] = to_email
+        msg['Subject'] = f"✨ ¡{author_name} dejó un nuevo recuerdo!"
+
+        body = f"""
+        <html>
+            <body style="font-family: Arial, sans-serif; text-align: center; color: #333;">
+                <div style="background-color: #fdf2f8; padding: 20px; border-radius: 10px;">
+                    <h1 style="color: #ec4899;">¡Tienes un nuevo mensaje! 💌</h1>
+                    <p style="font-size: 16px;">Hola,</p>
+                    <p style="font-size: 18px;"><strong>{author_name}</strong> acaba de guardar un nuevo recuerdo en la cápsula:</p>
+                    <h2 style="background-color: white; padding: 10px; border-radius: 5px; display: inline-block;">"{memory_title}"</h2>
+                    <br><br>
+                    <a href="https://yareni-capsulas.vercel.app" style="background-color: #ec4899; color: white; padding: 10px 20px; text-decoration: none; border-radius: 20px; font-weight: bold;">Ver Recuerdo Ahora</a>
+                    <br><br>
+                    <p style="font-size: 12px; color: #888;">Entra para ver cuándo se desbloquea.</p>
+                </div>
+            </body>
+        </html>
+        """
+        msg.attach(MIMEText(body, 'html'))
+
+        # Enviar
+        server = smtplib.SMTP(smtp_server, smtp_port)
+        server.starttls()
+        server.login(smtp_user, smtp_pass)
+        server.sendmail(smtp_user, to_email, msg.as_string())
+        server.quit()
+        print(f"📧 Correo enviado a {to_email}")
+
+    except Exception as e:
+        print(f"❌ Error enviando correo: {e}")
 
 # 👇 PEGA ESTO JUSTO AQUÍ
 origins = [
@@ -201,7 +252,7 @@ def get_my_memories(current_user: models.User = Depends(get_current_user), db: S
         
     return results
 
-# 🚀 ENDPOINT: GUARDAR MEMORIA (Con fecha de desbloqueo)
+# 🚀 ENDPOINT: GUARDAR MEMORIA (Con Notificación y Soporte de Links)
 @app.post("/memories", response_model=schemas.MemoryResponse)
 def create_memory(mem_data: schemas.MemoryCreate, current_user: models.User = Depends(get_current_user), db: Session = Depends(get_db)):
     
@@ -212,31 +263,49 @@ def create_memory(mem_data: schemas.MemoryCreate, current_user: models.User = De
     unlock_dt = None
     if mem_data.unlock_date:
         try:
-            # Reemplazamos 'Z' por '+00:00' para que Python entienda la zona horaria UTC
             unlock_dt = datetime.fromisoformat(mem_data.unlock_date.replace('Z', '+00:00'))
         except ValueError:
-            unlock_dt = None # Si la fecha viene mal, lo guardamos sin bloqueo
+            unlock_dt = None 
 
     # 2. Crear el objeto para la Base de Datos
     new_memory = models.Memory(
         title=mem_data.title,
         description=mem_data.content,
         file_type=mem_data.type,
-        file_url=mem_data.file_filename, # Nombre del archivo en Backblaze
+        file_url=mem_data.file_filename, 
         capsule_id=current_user.capsule_id,
-        unlock_date=unlock_dt, # <--- AQUÍ GUARDAMOS LA FECHA FUTURA
-        # Nota: No enviamos 'uploaded_at', Postgres lo pone solo.
-        # Nota: Si tu modelo pide file_size, podrías poner file_size=0 por ahora si no lo tenemos.
+        unlock_date=unlock_dt,
     )
     
     db.add(new_memory)
     db.commit()
     db.refresh(new_memory)
+
+    # ---------------------------------------------------------
+    # 🔔 NUEVO: SISTEMA DE NOTIFICACIONES POR CORREO
+    # ---------------------------------------------------------
+    try:
+        # Buscamos a TODOS los usuarios de ESTA cápsula
+        capsule_users = db.query(models.User).filter(models.User.capsule_id == current_user.capsule_id).all()
+        
+        for u in capsule_users:
+            # Si el usuario NO soy yo (es decir, es mi pareja), le enviamos correo
+            if u.email != current_user.email:
+                print(f"📩 Intentando notificar a: {u.email}")
+                send_notification_email(u.email, current_user.name, new_memory.title)
+    except Exception as e:
+        print(f"⚠️ Error en el sistema de notificación: {e}")
+    # ---------------------------------------------------------
     
-    # 3. Generar URL firmada (solo para mostrarla inmediatamente al creador)
+    # 3. Generar URL (Con corrección para Links de Spotify/Youtube)
     signed_url = ""
     if new_memory.file_url:
-        signed_url = storage.generate_presigned_url(new_memory.file_url)
+        # Si es un Link (empieza con http), NO lo firmamos con Backblaze
+        if new_memory.file_url.startswith("http"):
+            signed_url = new_memory.file_url
+        else:
+            # Si es un archivo, generamos la firma segura
+            signed_url = storage.generate_presigned_url(new_memory.file_url)
 
     return schemas.MemoryResponse(
         id=new_memory.id,
