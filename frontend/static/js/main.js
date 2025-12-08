@@ -256,7 +256,7 @@ function formatDate(dateString) {
 }
 
 // ==========================================
-// 💾 GUARDAR (Tu código original)
+// 💾 GUARDAR (MEJORADA PARA LINKS)
 // ==========================================
 async function handleSave(e) {
     e.preventDefault();
@@ -275,7 +275,11 @@ async function handleSave(e) {
         const content = document.getElementById('inp-content').value;
         const dateVal = document.getElementById('inp-date').value;
         const fileInput = document.getElementById('inp-file');
+        // 👇 Nuevo Input de Link
+        const linkInput = document.getElementById('inp-link'); 
+        
         const file = fileInput ? fileInput.files[0] : null;
+        const linkVal = linkInput ? linkInput.value.trim() : '';
 
         let serverFilename = null;
 
@@ -294,6 +298,9 @@ async function handleSave(e) {
             const uploadData = await uploadRes.json();
             serverFilename = uploadData.filename;
             if(progressBar) progressBar.style.width = '70%';
+        } else if (linkVal) {
+             // Si no hay archivo pero hay link, usamos el link como "archivo"
+            serverFilename = linkVal;
         }
 
         btnText.innerText = 'Guardando historia...';
