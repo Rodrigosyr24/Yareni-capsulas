@@ -327,7 +327,7 @@ window.closeViewModal = function() {
 
 
 // =========================================================
-// 6. CARGA DE DATOS E INICIALIZACIÓN
+// 4. CARGA DE DATOS (VERSIÓN BLINDADA ANTI-ERRORES 🛡️)
 // =========================================================
 async function loadMemories() {
     try {
@@ -335,15 +335,34 @@ async function loadMemories() {
             headers: { 'Authorization': `Bearer ${token}` }
         });
         
+        // 1. Si el token venció o es inválido -> Mandar al Login
         if (res.status === 401) {
+            console.warn("Sesión expirada. Redirigiendo...");
             localStorage.removeItem('capsula_token');
             window.location.href = 'login.html';
             return;
         }
 
+        // 2. Si el servidor dio otro error (ej: 500 o 404)
+        if (!res.ok) {
+            throw new Error(`Error del servidor: ${res.status}`);
+        }
+
         const data = await res.json();
         
-        // Datos usuario
+        // 3. 🛡️ AQUÍ ESTÁ EL ARREGLO DEL ERROR "LENGTH":
+        // Verificamos si data.memories existe antes de usarlo.
+        if (!data || !data.memories) {
+            console.error("Formato de datos incorrecto o vacío:", data);
+            // Mostramos lista vacía en vez de que explote el código
+            renderMemories([]); 
+            return;
+        }
+
+        // Si todo está bien, guardamos y mostramos
+        globalMemories = data.memories; 
+
+        // Datos del usuario (Header)
         if(data.user) {
             const codeDisplay = document.getElementById('invite-code-display');
             if(codeDisplay) codeDisplay.textContent = data.user.invite_code || '----';
@@ -352,16 +371,18 @@ async function loadMemories() {
 
         renderMemories(data.memories);
         
+        // Estado Verde
         const status = document.getElementById('connection-status');
         if(status) { status.textContent = "🟢 Sistema Listo"; status.className = "mt-4 text-xs font-mono text-green-400"; }
 
     } catch (error) {
-        console.error(error);
+        console.error("Error crítico al cargar memorias:", error);
+        
+        // Estado Rojo (para que sepas qué pasó)
         const status = document.getElementById('connection-status');
         if(status) { status.textContent = "🔴 Error de conexión"; status.className = "mt-4 text-xs font-mono text-red-400"; }
     }
 }
-
 function renderFamily(family) {
     const container = document.getElementById('family-list');
     if(!container || !family) return;
