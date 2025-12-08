@@ -1,5 +1,5 @@
 /* =========================================
-   🎨 SISTEMA DE TEMAS (Variables)
+    🎨 SISTEMA DE TEMAS (Variables)
    ========================================= */
 :root {
     --primary-h: 340;  
@@ -32,11 +32,11 @@ body.theme-berry  { --primary-h: 320; --primary-s: 80%;  --primary-l: 65%; }
 .focus\:border-primary:focus { border-color: var(--color-primary); }
 .title-glow {
     text-shadow: 2px 2px 0px rgba(255, 255, 255, 0.8), 
-                 0 0 20px hsla(var(--primary-h), 100%, 80%, 0.5);
+                    0 0 20px hsla(var(--primary-h), 100%, 80%, 0.5);
 }
 
 /* =========================================
-   🏠 ESTILOS BASE
+    🏠 ESTILOS BASE
    ========================================= */
 body {
     font-family: var(--font-body);
@@ -53,8 +53,8 @@ body {
 .handwritten { font-family: var(--font-hand); }
 
 /* =========================================
-   ✍️ SISTEMA DE TIPOGRAFÍA (NUEVO)
-   Aquí controlamos los tamaños para que se lean bien
+    ✍️ SISTEMA DE TIPOGRAFÍA (NUEVO)
+    Aquí controlamos los tamaños para que se lean bien
    ========================================= */
 
 /* Título Gigante (Landing) */
@@ -113,7 +113,7 @@ body {
 .nav-link:hover { opacity: 1; color: var(--color-primary); }
 
 /* =========================================
-   🃏 TARJETAS
+    🃏 TARJETAS
    ========================================= */
 .card {
     background: rgba(255, 255, 255, 0.95);
@@ -142,7 +142,7 @@ body {
 .locked-card:hover { transform: none; box-shadow: none; border-color: #d1d5db; }
 
 /* =========================================
-   🔘 BOTONES
+    🔘 BOTONES
    ========================================= */
 .btn-primary {
     background: linear-gradient(135deg, 
@@ -171,13 +171,13 @@ body {
 }
 
 /* =========================================
-   ✨ EXTRAS
+    ✨ EXTRAS
    ========================================= */
 .fade-in { animation: fadeIn 1.2s ease-out forwards; opacity: 0; }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
 
 /* =========================================
-   👨‍👩‍👧 COMPONENTES DE APP (Index)
+    👨‍👩‍👧 COMPONENTES DE APP (Index)
    ========================================= */
 .capsule-label {
     font-size: 0.9rem !important;
@@ -207,7 +207,7 @@ body {
 }
 
 /* =========================================
-   🌙 MODO OSCURO
+    🌙 MODO OSCURO
    ========================================= */
 body.dark { --color-bg: hsl(var(--primary-h), 30%, 10%); color: #f3f4f6; }
 
@@ -226,7 +226,7 @@ body.dark .input-field, body.dark .bg-gray-50 {
 body.dark .title-glow { text-shadow: 0 0 15px hsla(var(--primary-h), 100%, 70%, 0.4); }
 
 /* =========================================
-   👀 SISTEMA DE "VISTO" Y ETIQUETAS
+    👀 SISTEMA DE "VISTO" Y ETIQUETAS
    ========================================= */
 
 /* Etiqueta ¡NUEVO! flotante */
