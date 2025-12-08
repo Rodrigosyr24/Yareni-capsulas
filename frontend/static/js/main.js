@@ -49,28 +49,33 @@ function isMemorySeen(id) {
     return seenList.includes(id);
 }
 
-// Función Global para el Ojo (CORREGIDA)
+// ==========================================
+// 👁️ LÓGICA DE "VISTO" (Versión Fuerza Bruta)
+// ==========================================
 window.toggleSeen = function(id, event) {
     if(event) event.stopPropagation();
 
-    // 1. Obtener elementos visuales
+    console.log(`🔎 Buscando botón con ID: eye-${id}`);
+
     const eyeBtn = document.getElementById(`eye-${id}`);
     const badge = document.getElementById(`badge-${id}`);
 
-    // 2. FORZAR CAMBIO VISUAL INMEDIATO (Sin preguntar)
-    // Esto asegura que se ponga verde sí o sí al dar click
-    if(eyeBtn) {
-        // Quitamos las clases originales (blanco)
-        eyeBtn.classList.remove('text-white', 'hover:bg-white/20'); 
-        // Agregamos las clases de "Visto" (verde)
-        eyeBtn.classList.add('text-green-400', 'bg-white/20');
+    if (eyeBtn) {
+        // AQUÍ ESTÁ EL CAMBIO:
+        // No usamos remove/add. Le decimos al navegador: "Esta es tu clase ahora, punto."
+        // Aseguramos que se mantenga 'action-btn' y forzamos el verde.
+        eyeBtn.className = "action-btn text-green-400 bg-white/20";
+        
+        console.log("✅ ¡Color cambiado a verde!");
+    } else {
+        console.error("❌ ERROR: No se encontró el botón. Verifica el HTML.");
     }
 
-    if(badge) badge.style.display = 'none'; // Ocultar etiqueta NUEVO
+    // Ocultar etiqueta "Nuevo"
+    if(badge) badge.style.display = 'none';
 
-    // 3. Lógica de guardado (LocalStorage)
+    // Guardar en memoria
     const seenList = JSON.parse(localStorage.getItem('capsula_seen_ids') || '[]');
-    
     if (!seenList.includes(id)) {
         seenList.push(id);
         localStorage.setItem('capsula_seen_ids', JSON.stringify(seenList));
